@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200927-4D64-RenyiOrderThreeQuantumInformationCombiningEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho_1=\\rho_{X_1B_1}$ and $\\rho_2=\\rho_{X_2B_2}$ be independent classical–quantum inputs with uniform binary registers $X_1,X_2$. Let $Z=X_1\\oplus X_2$ and let $\\tau_{ZB_1B_2}$ be the marginal obtained by discarding $X_2$ after the classical CNOT $(X_1,X_2)\\mapsto(Z,X_2)$. Write $H_i=\\widetilde H_3^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ and $H_{\\mathrm{out}}=\\widetilde H_3^\\downarrow(Z\\mid B_1B_2)_\\tau$. Prove that both implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=h_3\\bigl(h_3^{-1}(H_1)\\ast h_3^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=H_1+H_2-\\log 2+\nh_3\\bigl(h_3^{-1}(\\log 2-H_1)\\ast h_3^{-1}(\\log 2-H_2)\\bigr).\n\\end{aligned}\n$$",
+          "title": "Third-order Rényi equality for binary information combining with quantum side information",
+          "value": "At order three the two input entropies determine the output entropy for binary information combining, even with noncommuting quantum side information."
+        },
+        "zh": {
+          "statement": "设 $\\rho_1=\\rho_{X_1B_1}$ 和 $\\rho_2=\\rho_{X_2B_2}$ 是两个独立的经典—量子输入，其中二元寄存器 $X_1,X_2$ 均匀分布。令 $Z=X_1\\oplus X_2$，并将经典受控非门 $(X_1,X_2)\\mapsto(Z,X_2)$ 作用后的状态对 $X_2$ 取偏迹，得到边缘态 $\\tau_{ZB_1B_2}$。记 $H_i=\\widetilde H_3^\\downarrow(X_i\\mid B_i)_{\\rho_i}$，以及 $H_{\\mathrm{out}}=\\widetilde H_3^\\downarrow(Z\\mid B_1B_2)_\\tau$。证明下列两个蕴含式都成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=h_3\\bigl(h_3^{-1}(H_1)\\ast h_3^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=H_1+H_2-\\log 2+\nh_3\\bigl(h_3^{-1}(\\log 2-H_1)\\ast h_3^{-1}(\\log 2-H_2)\\bigr).\n\\end{aligned}\n$$",
+          "title": "具有量子旁信息的二元信息合并的三阶 Rényi 等式",
+          "value": "在三阶情形下，即使量子旁信息的条件态不对易，二元信息合并后的条件熵也完全由两个输入条件熵决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Xinyue Guan",
+          "Marco Tomamichel"
+        ],
+        "locator": "§V-B, Conjecture V.5, Eq. (V.15) and the sentence immediately after it, PDF p. 7. The order-three equality uses both entropy ranges. The remark after Proposition V.4 on the same page also anticipates an explicit equality at order three.",
+        "path": "README.md",
+        "prior_credit": "Trureturing proves both order-three branches for arbitrary finite-dimensional inputs in D5.S3.Quantum.Information.RenyiInformationCombiningOrderThree.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The order-two analogue was proved by Hirche, Guan, and Tomamichel in Proposition V.3.",
+        "revision": "8b5460050d966d5cabf7ff5785281b890c30b640",
+        "sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455"
+      },
+      "state": "preparing",
+      "target_digest": "6bcd9738d2ee5b2fd1f28fe8663f5c6585c6f10f6b6d1642fbaedc2deb1f46ac"
+    }
+  }
 }
