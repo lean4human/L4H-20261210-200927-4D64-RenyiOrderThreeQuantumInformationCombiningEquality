@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each $B_i$ is an arbitrary finite-dimensional complex Hilbert space. For each $x\\in\\{0,1\\}$, $\\sigma_{i,x}$ is a positive semidefinite matrix of trace $1$ on $B_i$. The two input states and the output marginal are\n\n$$\n\\rho_i=\\tfrac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes \\sigma_{i,x},\n\\qquad",
+      "id": "finite-density-inputs",
+      "lean_fragment": "  ∀ (n1 n2 : ℕ) (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    (∀ x, renyiThreeDensity (s1 x)) → (∀ x, renyiThreeDensity (s2 x)) →\n    let H1 := renyiThreeCondDown 3 (renyiThreeCqState (s1 0) (s1 1))\n    let H2 := renyiThreeCondDown 3 (renyiThreeCqState (s2 0) (s2 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho_i=\\tfrac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes \\sigma_{i,x},\n\\qquad\n\\tau_{ZB_1B_2}\n=\\tfrac14\\sum_{x_1,x_2=0}^1 |x_1\\oplus x_2\\rangle\\langle x_1\\oplus x_2|\n \\otimes \\sigma_{1,x_1}\\otimes \\sigma_{2,x_2}.\n$$",
+      "id": "xor-output-marginal",
+      "lean_fragment": "noncomputable def renyiThreeCnotState {n1 n2 : Type*}\n    [Fintype n1] [DecidableEq n1] [Fintype n2] [DecidableEq n2]\n    (s1 : Fin 2 → Matrix n1 n1 ℂ) (s2 : Fin 2 → Matrix n2 n2 ℂ) :\n    Matrix ((Fin 2 × Fin 2) × (n1 × n2)) ((Fin 2 × Fin 2) × (n1 × n2)) ℂ :=\n  ∑ z, ∑ x2, (1 / 4 : ℂ) •\n    (single (z + x2, x2) (z + x2, x2) 1 ⊗ₖ (s1 z ⊗ₖ s2 x2))\n\nnoncomputable def renyiThreeTraceOutX2 {b : Type*}\n    (t : Matrix ((Fin 2 × Fin 2) × b) ((Fin 2 × Fin 2) × b) ℂ) :\n    Matrix (Fin 2 × b) (Fin 2 × b) ℂ :=\n  fun (z, j) (z', j') => ∑ x2, t ((z, x2), j) ((z', x2), j')",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sandwiched conditional Rényi entropy of order three is defined by\n\n$$\n\\widetilde H_3^\\downarrow(A\\mid B)_\\rho\n=-\\tfrac12\\log\\operatorname{Tr}\\bigl[(M\\rho_{AB}M)^3\\bigr],\n\\qquad M=I_A\\otimes \\rho_B^{-1/3},\\qquad\n\\rho_B=\\operatorname{Tr}_A\\rho_{AB}.\n$$\n\nThe inverse power is taken on the support of $\\rho_B$ and set to zero on its kernel. All logarithms are natural. Set $h_3(p)=-\\tfrac12\\log(p^3+(1-p)^3)$ and $p\\ast q=p(1-q)+(1-p)q$. The inverse $h_3^{-1}$ is the inverse of $h_3$ restricted to $[0,\\tfrac12]$, with domain $[0,\\log 2]$. Both implications apply at $H_1+H_2=\\log 2$.",
+      "id": "sandwiched-entropy",
+      "lean_fragment": "noncomputable def renyiThreePartialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nnoncomputable def renyiThreeCondDown {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (alpha : ℝ) (rho : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  let M := (1 : Matrix a a ℂ) ⊗ₖ\n    ((renyiThreePartialTraceLeft rho) ^ ((1 - alpha) / (2 * alpha)))\n  (1 / (1 - alpha)) * Real.log (RCLike.re (trace ((M * rho * M) ^ alpha)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inverse power is taken on the support of $\\rho_B$ and set to zero on its kernel. All logarithms are natural. Set $h_3(p)=-\\tfrac12\\log(p^3+(1-p)^3)$ and $p\\ast q=p(1-q)+(1-p)q$. The inverse $h_3^{-1}$ is the inverse of $h_3$ restricted to $[0,\\tfrac12]$, with domain $[0,\\log 2]$. Both implications apply at $H_1+H_2=\\log 2$.",
+      "id": "binary-entropy-and-inverse",
+      "lean_fragment": "noncomputable def renyiThreeBinaryEntropy (alpha p : ℝ) : ℝ :=\n  (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n\nnoncomputable def renyiThreeBinaryConvolution (p q : ℝ) : ℝ :=\n  p * (1 - q) + (1 - p) * q\n\nnoncomputable def renyiThreeBinaryEntropyInv (alpha : ℝ) : ℝ → ℝ :=\n  Function.invFunOn (renyiThreeBinaryEntropy alpha) (Set.Icc 0 (1 / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2\\le \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=h_3\\bigl(h_3^{-1}(H_1)\\ast h_3^{-1}(H_2)\\bigr),\\\\",
+      "id": "lower-entropy-branch",
+      "lean_fragment": "    (H1 + H2 ≤ Real.log 2 →\n      Hout = renyiThreeBinaryEntropy 3\n        (renyiThreeBinaryConvolution (renyiThreeBinaryEntropyInv 3 H1)\n          (renyiThreeBinaryEntropyInv 3 H2))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2\\ge \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=H_1+H_2-\\log 2+\nh_3\\bigl(h_3^{-1}(\\log 2-H_1)\\ast h_3^{-1}(\\log 2-H_2)\\bigr).",
+      "id": "upper-entropy-branch",
+      "lean_fragment": "    (Real.log 2 ≤ H1 + H2 →\n      Hout = H1 + H2 - Real.log 2 + renyiThreeBinaryEntropy 3\n        (renyiThreeBinaryConvolution (renyiThreeBinaryEntropyInv 3 (Real.log 2 - H1))\n          (renyiThreeBinaryEntropyInv 3 (Real.log 2 - H2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b5460050d966d5cabf7ff5785281b890c30b640",
+  "reading": {
+    "en": {
+      "contribution": "The target states both third-order equalities for arbitrary finite-dimensional side systems and includes their common entropy boundary and singular marginals. The proof can cite the fixed formal statement that handles both implications.",
+      "credit": "Christoph Hirche, Xinyue Guan and Marco Tomamichel posed the order-three equality in Conjecture V.5 of Chain Rules for Rényi Information Combining. Trureturing proved it in RenyiInformationCombiningOrderThree.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+      "motivation": "Binary information combining with quantum side information asks how much uncertainty remains about the parity of two independently encoded uniform bits. At order three the article predicts that the two input entropies fix that output uncertainty.",
+      "statement": "Let $\\rho_1=\\rho_{X_1B_1}$ and $\\rho_2=\\rho_{X_2B_2}$ be independent classical–quantum inputs with uniform binary registers $X_1,X_2$. Let $Z=X_1\\oplus X_2$ and let $\\tau_{ZB_1B_2}$ be the marginal obtained by discarding $X_2$ after the classical CNOT $(X_1,X_2)\\mapsto(Z,X_2)$. Write $H_i=\\widetilde H_3^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ and $H_{\\mathrm{out}}=\\widetilde H_3^\\downarrow(Z\\mid B_1B_2)_\\tau$. Prove that both implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=h_3\\bigl(h_3^{-1}(H_1)\\ast h_3^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=H_1+H_2-\\log 2+\nh_3\\bigl(h_3^{-1}(\\log 2-H_1)\\ast h_3^{-1}(\\log 2-H_2)\\bigr).\n\\end{aligned}\n$$",
+      "title": "Third-order Rényi equality for binary information combining with quantum side information"
+    },
+    "zh": {
+      "contribution": "冻结目标对任意有限维量子旁信息给出两个三阶等式，涵盖共同分界和奇异边缘态。固定版本的形式化结果同时证明两个蕴含。",
+      "credit": "Christoph Hirche、Xinyue Guan 和 Marco Tomamichel 在《Chain Rules for Rényi Information Combining》的猜想 V.5 中提出三阶等式。Trureturing 在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 RenyiInformationCombiningOrderThree.result 中证明该等式。",
+      "motivation": "带量子旁信息的二元信息合并研究两个独立均匀比特的奇偶值还保留多少条件不确定性。论文预测在三阶时，两个输入条件熵就能确定这一输出条件熵。",
+      "statement": "设 $\\rho_1=\\rho_{X_1B_1}$ 和 $\\rho_2=\\rho_{X_2B_2}$ 是两个独立的经典—量子输入，其中二元寄存器 $X_1,X_2$ 均匀分布。令 $Z=X_1\\oplus X_2$，并将经典受控非门 $(X_1,X_2)\\mapsto(Z,X_2)$ 作用后的状态对 $X_2$ 取偏迹，得到边缘态 $\\tau_{ZB_1B_2}$。记 $H_i=\\widetilde H_3^\\downarrow(X_i\\mid B_i)_{\\rho_i}$，以及 $H_{\\mathrm{out}}=\\widetilde H_3^\\downarrow(Z\\mid B_1B_2)_\\tau$。证明下列两个蕴含式都成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=h_3\\bigl(h_3^{-1}(H_1)\\ast h_3^{-1}(H_2)\\bigr),\\\\\nH_1+H_2\\ge \\log 2 \\quad&\\Longrightarrow\\quad\nH_{\\mathrm{out}}=H_1+H_2-\\log 2+\nh_3\\bigl(h_3^{-1}(\\log 2-H_1)\\ast h_3^{-1}(\\log 2-H_2)\\bigr).\n\\end{aligned}\n$$",
+      "title": "具有量子旁信息的二元信息合并的三阶 Rényi 等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200927-4D64-RenyiOrderThreeQuantumInformationCombiningEquality",
+  "review_scope": {
+    "boundary_cases": "Both inequalities include sum equal to log two. There the additive offset vanishes and reflection exchanges the two arguments. Zero eigenvalues follow the support prescription.",
+    "correspondence": {
+      "conclusion": "The conclusion is the conjunction of the two guarded equalities, with the direct convolution under the lower guard and the reflected convolution plus offset under the upper guard.",
+      "correspondence": "The CNOT adds the input bits in Fin 2, the second classical register is traced out, and the three down-arrow entropies use order three. The display equations and Lean encode the same guards, equality signs and inverse arguments.",
+      "definitions": "Equations (IV.1) and (V.1)–(V.6) fix the down-arrow sandwich, equiprobable cq states and the CNOT marginal. The manuscript spells out the probability inverse branch and the support convention.",
+      "hypotheses": "Lean quantifies twice over finite dimensions and over both conditional matrices per input, each positive semidefinite with trace one. Independence and uniformity are built into the state constructors.",
+      "reviewer": "site-review-Z_r_KcJII93s46kzcBLVaw0oREHTgN9IZ1-8MQ60-J8",
+      "scope": "Hirche, Guan and Tomamichel pose this order-three subquestion in arXiv:2305.02589v1. The scope is the V.5 equality plus the equivalent V.6 order-three formulation on the same inputs.",
+      "source_statement": "The first sentence after (V.15) on PDF page 7 explicitly imposes equality at order three for both formulas. The remark after Proposition V.4 also anticipates the order-three equality."
+    },
+    "dependencies": "The target imports Mathlib and defines the required matrix and scalar expressions locally. The cited Trureturing result has the same claim after unfolding the corresponding definitions.",
+    "domains": "The two side systems are arbitrary finite-dimensional complex Hilbert spaces. Inverse entropy arguments are in the closed entropy interval, and probabilistic preimages are in the closed unit half interval.",
+    "nonvacuity": "Identical one-dimensional conditional states give the maximal input entropy, and orthogonal conditional states in dimension two give zero input entropy. These examples realize each guard strictly, and mixing the two examples across the two inputs realizes the common boundary.",
+    "preparer": "site-publication-8b5460050d966d5cabf7ff5785281b890c30b640",
+    "reviewer": "site-review-Z_r_KcJII93s46kzcBLVaw0oREHTgN9IZ1-8MQ60-J8",
+    "source_sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455",
+    "target_digest": "6bcd9738d2ee5b2fd1f28fe8663f5c6585c6f10f6b6d1642fbaedc2deb1f46ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Xinyue Guan",
+      "Marco Tomamichel"
+    ],
+    "locator": "§V-B, Conjecture V.5, Eq. (V.15) and the sentence immediately after it, PDF p. 7. The order-three equality uses both entropy ranges. The remark after Proposition V.4 on the same page also anticipates an explicit equality at order three.",
+    "path": "README.md",
+    "prior_credit": "Trureturing proves both order-three branches for arbitrary finite-dimensional inputs in D5.S3.Quantum.Information.RenyiInformationCombiningOrderThree.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The order-two analogue was proved by Hirche, Guan, and Tomamichel in Proposition V.3.",
+    "revision": "8b5460050d966d5cabf7ff5785281b890c30b640",
+    "sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455"
+  },
+  "source_digest": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455",
+  "sources": {
+    "README.md": {
+      "sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Kronecker MatrixOrder Matrix.Norms.L2Operator BigOperators ComplexOrder\n\ndef renyiThreeDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\nnoncomputable def renyiThreePartialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nnoncomputable def renyiThreeCondDown {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (alpha : ℝ) (rho : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  let M := (1 : Matrix a a ℂ) ⊗ₖ\n    ((renyiThreePartialTraceLeft rho) ^ ((1 - alpha) / (2 * alpha)))\n  (1 / (1 - alpha)) * Real.log (RCLike.re (trace ((M * rho * M) ^ alpha)))\n\nnoncomputable def renyiThreeCqState {n : Type*} [Fintype n] [DecidableEq n]\n    (s0 s1 : Matrix n n ℂ) : Matrix (Fin 2 × n) (Fin 2 × n) ℂ :=\n  (1 / 2 : ℂ) • (single 0 0 1 ⊗ₖ s0) + (1 / 2 : ℂ) • (single 1 1 1 ⊗ₖ s1)\n\nnoncomputable def renyiThreeCnotState {n1 n2 : Type*}\n    [Fintype n1] [DecidableEq n1] [Fintype n2] [DecidableEq n2]\n    (s1 : Fin 2 → Matrix n1 n1 ℂ) (s2 : Fin 2 → Matrix n2 n2 ℂ) :\n    Matrix ((Fin 2 × Fin 2) × (n1 × n2)) ((Fin 2 × Fin 2) × (n1 × n2)) ℂ :=\n  ∑ z, ∑ x2, (1 / 4 : ℂ) •\n    (single (z + x2, x2) (z + x2, x2) 1 ⊗ₖ (s1 z ⊗ₖ s2 x2))\n\nnoncomputable def renyiThreeTraceOutX2 {b : Type*}\n    (t : Matrix ((Fin 2 × Fin 2) × b) ((Fin 2 × Fin 2) × b) ℂ) :\n    Matrix (Fin 2 × b) (Fin 2 × b) ℂ :=\n  fun (z, j) (z', j') => ∑ x2, t ((z, x2), j) ((z', x2), j')\n\nnoncomputable def renyiThreeBinaryEntropy (alpha p : ℝ) : ℝ :=\n  (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n\nnoncomputable def renyiThreeBinaryConvolution (p q : ℝ) : ℝ :=\n  p * (1 - q) + (1 - p) * q\n\nnoncomputable def renyiThreeBinaryEntropyInv (alpha : ℝ) : ℝ → ℝ :=\n  Function.invFunOn (renyiThreeBinaryEntropy alpha) (Set.Icc 0 (1 / 2))\n\n/-- Hirche, Guan and Tomamichel, arXiv:2305.02589v1, Conjecture V.5 at order three. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n1 n2 : ℕ) (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    (∀ x, renyiThreeDensity (s1 x)) → (∀ x, renyiThreeDensity (s2 x)) →\n    let H1 := renyiThreeCondDown 3 (renyiThreeCqState (s1 0) (s1 1))\n    let H2 := renyiThreeCondDown 3 (renyiThreeCqState (s2 0) (s2 1))\n    let Hout := renyiThreeCondDown 3 (renyiThreeTraceOutX2 (renyiThreeCnotState s1 s2))\n    (H1 + H2 ≤ Real.log 2 →\n      Hout = renyiThreeBinaryEntropy 3\n        (renyiThreeBinaryConvolution (renyiThreeBinaryEntropyInv 3 H1)\n          (renyiThreeBinaryEntropyInv 3 H2))) ∧\n    (Real.log 2 ≤ H1 + H2 →\n      Hout = H1 + H2 - Real.log 2 + renyiThreeBinaryEntropy 3\n        (renyiThreeBinaryConvolution (renyiThreeBinaryEntropyInv 3 (Real.log 2 - H1))\n          (renyiThreeBinaryEntropyInv 3 (Real.log 2 - H2))))\n",
+    "state": "preparing",
+    "target_digest": "6bcd9738d2ee5b2fd1f28fe8663f5c6585c6f10f6b6d1642fbaedc2deb1f46ac"
+  },
+  "target_id": "proposition"
+}

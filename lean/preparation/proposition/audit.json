@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded by trace one because an empty matrix has trace zero. Rank-deficient matrices are included by the semidefinite condition.",
+      "clause": "finite-density-inputs",
+      "conclusion": "The universally quantified conditional matrices determine the two input entropies in the target. These entropies enter both guarded equalities.",
+      "definitions": "Equations (V.1)–(V.3) encode each input as an equiprobable cq state. The two cases of renyiThreeCqState have weight one half and renyiThreeDensity is positive semidefiniteness with trace one.",
+      "dependencies": "The finite complex matrix representation uses an orthonormal basis for each side system. Matrix.PosSemidef, trace and the weighted diagonal blocks encode the stated density inputs.",
+      "hypotheses": "The target requires a density matrix at each classical index for each input. The independent product input is built by the tensor factors used for CNOT.",
+      "nonvacuity": "Both conditional matrices may be the unit scalar matrix on each one-dimensional system. These inputs satisfy all density assumptions.",
+      "quantifiers": "The two natural dimensions vary independently, and each s1 or s2 represents an arbitrary pair of complex matrices indexed by both elements of Fin 2.",
+      "scope_and_credit": "The input convention comes from Hirche, Guan and Tomamichel, p. 5, (V.1)–(V.6). It allows unequal side-system dimensions and noncommuting conditional matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The CNOT and partial trace formulas include every binary pair, including the two equal-bit pairs. These pairs both contribute to the parity-zero block.",
+      "clause": "xor-output-marginal",
+      "conclusion": "The marginal used for Hout is on the parity bit and both quantum registers. Summing out X2 gives exactly the bra–ket expression of README lines 28–30.",
+      "definitions": "Addition in Fin 2 gives XOR. The CNOT keeps the second bit, and remnant matrix entries are obtained by summing the common second-bit index in the partial trace.",
+      "dependencies": "renyiThreeCnotState uses basis projectors and Kronecker products. renyiThreeTraceOutX2 takes the diagonal sum over the discarded Fin 2 register.",
+      "hypotheses": "The starting state is the tensor product of the two independent inputs and both classical bits are uniform. Each doubled index term therefore has weight one quarter.",
+      "nonvacuity": "The one-dimensional unit-state example yields a uniform parity bit and a trace-one marginal with both parity blocks present.",
+      "quantifiers": "Both classical input indices range over Fin 2 in the double sum. The side-information indices range over the product of the two independently chosen finite systems.",
+      "scope_and_credit": "The CNOT input convention is from p. 5, (V.5)–(V.6), and the parity marginal is the output tested in Conjecture V.5 on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero marginal eigenvalue the negative real matrix power takes value zero. Positive eigenvalues use the ordinary real power and they span the support.",
+      "clause": "sandwiched-entropy",
+      "conclusion": "The definition supplies the input and output down-arrow entropies that occur on both sides of the implications. The identity on the classical register is explicit in the matrix tensor product.",
+      "definitions": "At order three, equation (IV.1) has coefficient −1/2 and sandwich power −1/3. The helper uses the first subsystem partial trace as the marginal and takes the real part of the trace of the cubed sandwich.",
+      "dependencies": "renyiThreePartialTraceLeft gives the marginal. Matrix real powers implement the spectral powers, and Real.log agrees with the natural logarithm in the displayed entropy.",
+      "hypotheses": "Positive semidefinite density inputs produce density states and a positive semidefinite marginal. The kernel convention lets singular marginals enter without an invertibility premise.",
+      "nonvacuity": "Unit scalar conditional matrices give a nonzero marginal and a positive cubic trace. Equal rank-one conditional projections in dimension two give admissible singular marginals.",
+      "quantifiers": "The helper accepts any finite subsystem pair and joint matrix. The target invokes it at order three for both cq inputs and the parity marginal.",
+      "scope_and_credit": "The entropy is the sandwiched down-arrow version from Hirche, Guan and Tomamichel, p. 4, (IV.1), instantiated at α=3 throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse includes both endpoints, with entropy zero at probability zero and entropy log two at probability one half.",
+      "clause": "binary-entropy-and-inverse",
+      "conclusion": "The direct and reflected inverse arguments in Lean agree with the two calls to the binary convolution in the manuscript and in (V.15).",
+      "definitions": "At order three h uses the sum of the two cubed Bernoulli probabilities and prefactor −1/2. Binary convolution adds the two disjoint XOR probabilities, and invFunOn selects the stated inverse branch.",
+      "dependencies": "Real.log and real powers encode the binary Rényi entropy. The fixed upstream hRenyiInv_three_spec and input_entropy_range verify the inverse and input ranges used by the proof.",
+      "hypotheses": "Both input entropies belong to the closed interval from zero to log two under the density assumptions. Reflection across its midpoint keeps them in the same interval.",
+      "nonvacuity": "The entropy function on that probability branch is continuous and strictly increasing to log two, so the whole indicated range has an inverse.",
+      "quantifiers": "The inverse is used on H1 and H2 or on their reflected values. The binary entropy uses the probability branch from zero to one half.",
+      "scope_and_credit": "The article names binary Rényi entropy on p. 2 and uses its inverse and convolution in (V.15). The frozen manuscript makes the probability branch explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower branch includes sum equal to log two. At that sum the upper offset is zero and reflection exchanges the two input entropy arguments.",
+      "clause": "lower-entropy-branch",
+      "conclusion": "The guarded output equation requires equality, exactly as prescribed at α=3 in the sentence immediately following (V.15).",
+      "definitions": "The right side applies order-three binary entropy to the convolution of the two inverse entropy values without an entropy reflection.",
+      "dependencies": "The equation uses the same Hout, binary entropy, inverse and convolution defined in the preceding clauses. The fixed upstream result provides the first conjunct.",
+      "hypotheses": "The first arithmetic guard is H1 + H2 ≤ log 2, together with the common finite-dimensional, independent, equiprobable density hypotheses.",
+      "nonvacuity": "Two inputs that each perfectly reveal their own classical bit through orthogonal conditional projections have individual entropies zero, so the guard is attained strictly.",
+      "quantifiers": "The implication applies to every admissible pair of cq inputs whose two input entropies have sum at most log two.",
+      "scope_and_credit": "The lower-entropy formula is the first row of (V.15) by Hirche, Guan and Tomamichel. Trureturing later proved the order-three equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both guards hold at the shared boundary, where the offset is zero and the reflected arguments exchange the original pair. Convolution is symmetric.",
+      "clause": "upper-entropy-branch",
+      "conclusion": "The output is equal to the offset plus reflected expression, including the minus sign in the additive offset and in each inverse argument.",
+      "definitions": "The right side convolves the inverse entropy values at log two minus each input entropy, applies order-three binary entropy, and adds H1 + H2 minus log two.",
+      "dependencies": "The reflected inverse values use the same restricted function as the first branch. The fixed upstream result proves this second conjunct as well.",
+      "hypotheses": "Lean writes the upper guard as Real.log 2 ≤ H1 + H2, which is the same comparison as the upper guard in the displayed equation.",
+      "nonvacuity": "Two inputs whose conditional states are identical within each pair have each input entropy log two, so the upper guard can hold strictly.",
+      "quantifiers": "The implication applies to every admissible pair of cq inputs whose two input entropies have sum at least log two.",
+      "scope_and_credit": "The reflected formula is the second row of (V.15). The original authors specify equality at α=3, and the cited Trureturing theorem supplies the proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1f765c49c838483e132e6b568afcfd13b91e5e5dae3958c58f0bf8f0a89a9d1",
+  "repository": "lean4human/L4H-20261210-200927-4D64-RenyiOrderThreeQuantumInformationCombiningEquality",
+  "reviewer_operation": "site-review-Z_r_KcJII93s46kzcBLVaw0oREHTgN9IZ1-8MQ60-J8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper explicitly states the order-three equality immediately after (V.15). The frozen manuscript and Lean preserve the independent equiprobable binary cq inputs, both finite side-system domains, the down-arrow entropy, the parity marginal, the inclusive guards and every argument and equality in both branches. Propositions V.3–V.4 address the order-two and dual-order results. The registered question is the order-three clause posed by the three original authors.",
+  "source_digest": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455",
+  "target_id": "proposition"
+}
