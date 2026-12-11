@@ -24,6 +24,30 @@
           "value": "在三阶情形下，即使量子旁信息的条件态不对易，二元信息合并后的条件熵也完全由两个输入条件熵决定。"
         }
       },
+      "review": {
+        "boundary_cases": "Both inequalities include sum equal to log two. There the additive offset vanishes and reflection exchanges the two arguments. Zero eigenvalues follow the support prescription.",
+        "correspondence": {
+          "conclusion": "The conclusion is the conjunction of the two guarded equalities, with the direct convolution under the lower guard and the reflected convolution plus offset under the upper guard.",
+          "correspondence": "The CNOT adds the input bits in Fin 2, the second classical register is traced out, and the three down-arrow entropies use order three. The display equations and Lean encode the same guards, equality signs and inverse arguments.",
+          "definitions": "Equations (IV.1) and (V.1)–(V.6) fix the down-arrow sandwich, equiprobable cq states and the CNOT marginal. The manuscript spells out the probability inverse branch and the support convention.",
+          "hypotheses": "Lean quantifies twice over finite dimensions and over both conditional matrices per input, each positive semidefinite with trace one. Independence and uniformity are built into the state constructors.",
+          "reviewer": "site-review-Z_r_KcJII93s46kzcBLVaw0oREHTgN9IZ1-8MQ60-J8",
+          "scope": "Hirche, Guan and Tomamichel pose this order-three subquestion in arXiv:2305.02589v1. The scope is the V.5 equality plus the equivalent V.6 order-three formulation on the same inputs.",
+          "source_statement": "The first sentence after (V.15) on PDF page 7 explicitly imposes equality at order three for both formulas. The remark after Proposition V.4 also anticipates the order-three equality."
+        },
+        "dependencies": "The target imports Mathlib and defines the required matrix and scalar expressions locally. The cited Trureturing result has the same claim after unfolding the corresponding definitions.",
+        "domains": "The two side systems are arbitrary finite-dimensional complex Hilbert spaces. Inverse entropy arguments are in the closed entropy interval, and probabilistic preimages are in the closed unit half interval.",
+        "evidence": {
+          "audit_sha256": "5aeba7d5be672871dda3d742c9f509f301252ea53821350318c944f66968da6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1f765c49c838483e132e6b568afcfd13b91e5e5dae3958c58f0bf8f0a89a9d1"
+        },
+        "nonvacuity": "Identical one-dimensional conditional states give the maximal input entropy, and orthogonal conditional states in dimension two give zero input entropy. These examples realize each guard strictly, and mixing the two examples across the two inputs realizes the common boundary.",
+        "preparer": "site-publication-8b5460050d966d5cabf7ff5785281b890c30b640",
+        "reviewer": "site-review-Z_r_KcJII93s46kzcBLVaw0oREHTgN9IZ1-8MQ60-J8",
+        "source_sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455",
+        "target_digest": "6bcd9738d2ee5b2fd1f28fe8663f5c6585c6f10f6b6d1642fbaedc2deb1f46ac"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -36,7 +60,7 @@
         "revision": "8b5460050d966d5cabf7ff5785281b890c30b640",
         "sha256": "44629724e25fbcc7f03c2e70e3a6006d6146df067f9f4ac584f5e9bc48b9b455"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6bcd9738d2ee5b2fd1f28fe8663f5c6585c6f10f6b6d1642fbaedc2deb1f46ac"
     }
   }
